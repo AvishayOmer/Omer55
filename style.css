@@ -1,0 +1,271 @@
+
+
+/* ===================== CSS כללי וניקוי כפילויות ===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  direction: rtl;
+  font-family: 'Varela Round', Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  text-align: center;
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================== כותרות ופסקאות ===================== */
+h2, p {
+  margin-bottom: 20px;
+}
+
+/* ===================== קישורים ===================== */
+a {
+  text-decoration: none;
+  color: #008793;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #004d7a;
+}
+
+/* ===================== סידור בסיסי - header, section ===================== */
+header, section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  animation: floatUpDown 3s ease-in-out infinite;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================== מצב כהה ===================== */
+body.dark-mode {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark-mode header,
+body.dark-mode section {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
+body.dark-mode a {
+  color: #90caf9;
+}
+
+/* ===================== גלריה ===================== */
+.gallery-wrapper {
+  background-color: #fff;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 800px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease, transform 0.3s ease, opacity 1s ease-in-out;
+  cursor: pointer;
+}
+
+.gallery img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* במצב כהה גלריה מעט כהה */
+body.dark-mode .gallery img {
+  filter: brightness(80%) grayscale(100%);
+}
+body.dark-mode .gallery img:hover {
+  filter: brightness(100%) grayscale(0%);
+}
+
+/* ===================== כפתורים ===================== */
+#modeToggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(45deg, #ff6b6b, #ffcc00);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 1000;
+  animation: pulseButton 2.5s infinite ease-in-out;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+#modeToggle:hover {
+  background: #ff8c00;
+  transform: scale(1.1);
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  background: #008793;
+  color: white;
+  border-radius: 50%;
+  font-size: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 1000;
+  transition: background-color 0.3s ease;
+}
+#backToTop.show {
+  display: flex;
+}
+#backToTop:hover {
+  background-color: #004d7a;
+}
+
+#whatsapp-chat {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 1000;
+  animation: pulse 2s infinite ease-in-out;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+#whatsapp-chat:hover {
+  background-color: #128c7e;
+  transform: scale(1.1);
+}
+#whatsapp-chat img {
+  width: 35px;
+  height: 35px;
+}
+
+/* ===================== לוגו ===================== */
+.logo-img-container {
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.logo:hover {
+  transform: scale(1.1);
+}
+
+#logo {
+  font-size: 3em;
+  font-weight: bold;
+  color: #008793;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(0,0,0,0.2);
+  animation: slideInFromTop 1s ease-out forwards;
+  cursor: default;
+}
+
+/* ===================== אנימציות ===================== */
+@keyframes pulseButton {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInFromTop {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUpDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===================== רספונסיביות ===================== */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  .gallery-wrapper {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  #logo {
+    font-size: 1.8em;
+  }
+  
+  /* אם יש אלמנטים נוספים כמו services, description */
+  .services, .description {
+    font-size: 14px;
+  }
+}
+/* מונע גרירה של תמונות וסימון טקסט */
+.gallery img {
+  -webkit-user-drag: none;       /* Safari, Chrome */
+  -khtml-user-drag: none;        /* Konqueror */
+  -moz-user-select: none;         /* Firefox */
+  -webkit-user-select: none;      /* Safari, Chrome */
+  -ms-user-select: none;          /* Internet Explorer/Edge */
+  user-select: none;              /* סטנדרטי */
+}
+
+
